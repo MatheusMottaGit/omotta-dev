@@ -1,0 +1,73 @@
+<header class="hero">
+  <div class="avatar" appReveal>
+    <svg class="avatar-rings" viewBox="0 0 100 100" aria-hidden="true">
+      <path appDraw [drawDelay]="250" stroke="var(--purple)" stroke-width="2.6"
+        d="M30 8 C 60 -4, 96 16, 98 48 C 100 80, 70 100, 42 97 C 14 94, -2 70, 1 44 C 3 24, 16 10, 36 6" />
+      <path appDraw stroke="var(--yellow)" stroke-width="1.6"
+        d="M62 4 C 30 0, 4 22, 4 52 C 4 82, 32 98, 60 95 C 88 92, 99 66, 96 42 C 94 24, 80 10, 66 6" />
+    </svg>
+    <div class="avatar-photo">
+      <img src="https://github.com/MatheusMottaGit.png" alt="Matheus Motta" width="168" height="168" />
+    </div>
+  </div>
+
+  <div class="title" appReveal>
+    <p class="role"><span class="dot"></span>Desenvolvedor Full-Stack</p>
+    <h1>
+      <span class="name">
+        Matheus Motta
+        <svg viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">
+          <path appDraw [drawDelay]="300" stroke="var(--yellow)" stroke-width="3.4"
+            d="M4 14 C 100 6, 220 20, 300 10 S 380 10, 396 13" />
+          <path appDraw [drawDelay]="600" stroke="var(--purple)" stroke-width="2.6"
+            d="M30 26 C 120 20, 230 30, 320 22 S 380 24, 392 22" />
+        </svg>
+      </span>
+    </h1>
+  </div>
+
+  <nav class="contacts" aria-label="Contato" appReveal>
+    @for (link of links; track link.name; let i = $index) {
+      <a class="contact" [href]="link.url"
+        [attr.target]="link.external ? '_blank' : null"
+        [attr.rel]="link.external ? 'noopener noreferrer' : null">
+        <svg class="frame" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
+          <path appDraw [drawDelay]="150 + i * 120" stroke="var(--yellow)" stroke-opacity="0.7"
+            stroke-width="1.6" vector-effect="non-scaling-stroke" [attr.d]="frame(i)" />
+        </svg>
+        <span class="contact-name">
+          <svg viewBox="0 0 24 24" width="17" height="17" class="line-icon" aria-hidden="true">
+            @switch (link.icon) {
+              @case ('github') {
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4" />
+                <path d="M9 18c-4.51 2-5-2-7-2" />
+              }
+              @case ('linkedin') {
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                <rect width="4" height="12" x="2" y="9" />
+                <circle cx="4" cy="4" r="2" />
+              }
+              @case ('instagram') {
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              }
+              @case ('mail') {
+                <path d="M 2.8 6.2 C 8 5.6, 16.4 5.7, 21.3 6.3 C 21.7 10, 21.6 14.6, 21.2 18 C 15.8 18.6, 7.6 18.5, 2.9 17.9 C 2.5 14.4, 2.4 9.8, 2.8 6.2" />
+                <path d="M 3.4 7 C 7 10.2, 10.4 12.8, 12.1 12.9 C 13.8 13, 17.4 10.2, 20.8 7.1" />
+              }
+            }
+          </svg>
+          {{ link.name }}
+        </span>
+        <span class="contact-handle">{{ link.handle }}</span>
+      </a>
+    }
+  </nav>
+
+  <ul class="skills" aria-label="Tecnologias" appReveal>
+    @for (skill of skills; track skill.name) {
+      <li class="pill"><app-tech-icon [tech]="skill" [size]="15" />{{ skill.name }}</li>
+    }
+  </ul>
+</header>

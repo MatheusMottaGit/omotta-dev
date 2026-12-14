@@ -1,0 +1,61 @@
+@let p = project();
+<article class="card" appReveal>
+  <!-- Print "em bloco": sombra roxa deslocada e moldura amarela rabiscada. -->
+  <div class="shot">
+    <div class="shot-shadow" aria-hidden="true"></div>
+    <svg class="shot-frame" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true">
+      <path appDraw [drawDelay]="300" stroke="var(--yellow)" stroke-opacity="0.7" stroke-width="1.6"
+        vector-effect="non-scaling-stroke" [attr.d]="frame()" />
+    </svg>
+    <div class="shot-lift">
+      <a class="shot-link" [href]="p.url" target="_blank" rel="noopener noreferrer" [style.background]="p.imageBg"
+        [attr.aria-label]="'Abrir ' + p.name">
+        <img [src]="p.image" [alt]="p.name" loading="lazy" width="1280" height="720" />
+      </a>
+    </div>
+  </div>
+
+  <div class="body">
+    <span class="label">Projeto {{ label() }}</span>
+
+    <h3>
+      <a [href]="p.url" target="_blank" rel="noopener noreferrer">
+        {{ p.name }}
+        <svg viewBox="0 0 24 24" width="18" height="18" class="line-icon" aria-hidden="true">
+          <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+          <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+        </svg>
+      </a>
+    </h3>
+
+    <p class="description">{{ p.description }}</p>
+
+    <div class="results">
+      <h4>
+        <svg viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true">
+          <path appDraw="hl" [drawDelay]="100" stroke="var(--purple)" stroke-opacity="0.9" stroke-width="34"
+            stroke-linecap="butt" d="M4 22 C 60 19, 130 24, 196 18" />
+        </svg>
+        <span>Resultados</span>
+      </h4>
+      <ul>
+        @for (result of p.results; track $index; let i = $index) {
+          <li>
+            <span class="index">{{ pad(i) }}</span>
+            <span>{{ result }}</span>
+            <svg viewBox="0 0 400 12" preserveAspectRatio="none" aria-hidden="true">
+              <path appDraw [drawDelay]="200 + i * 160" stroke="var(--yellow)" stroke-width="1.6"
+                [attr.d]="rule(i)" />
+            </svg>
+          </li>
+        }
+      </ul>
+    </div>
+
+    <ul class="stack" aria-label="Tecnologias">
+      @for (tech of p.stack; track tech.name) {
+        <li class="pill"><app-tech-icon [tech]="tech" [size]="14" />{{ tech.name }}</li>
+      }
+    </ul>
+  </div>
+</article>
