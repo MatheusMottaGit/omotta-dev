@@ -131,6 +131,12 @@ h4 svg {
   pointer-events: none;
 }
 
+/* O .sk-draw global usa ponta redonda; no marca-texto a ponta é reta,
+   como uma caneta chanfrada. (Atributo stroke-linecap perde para o CSS.) */
+h4 path {
+  stroke-linecap: butt;
+}
+
 h4 span {
   position: relative;
 }
