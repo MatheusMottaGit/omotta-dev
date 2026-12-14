@@ -26,83 +26,182 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
+  --font-display: 'Bricolage Grotesque', 'Georgia', serif;
+  --font-sans: 'Instrument Sans', 'Segoe UI', sans-serif;
+  --font-hand: 'Caveat', 'Segoe Script', cursive;
 }
 
 :root {
-  --radius: 0.625rem;
+  --radius: 0.5rem;
 
-  /* Brand palette */
-  --brand-orange: #ff8343;
-  --brand-cream: #f1dec6;
-  --brand-teal: #179bae;
-  --brand-indigo: #4158a6;
+  /* ── Paleta ────────────────────────────────────────────────
+     paper  #FFFFFF  o papel
+     ink    #4E598C  tinta: texto, títulos e molduras
+     sand   #F9C784  marca-texto e lavagens quentes
+     amber  #FCAF58  marcas secundárias (asterisco, pílulas)
+     orange #FF8C42  sinal único: resultados, sublinhado, hover
 
-  --background: #08090d;
-  --foreground: var(--brand-cream);
-  --card: #171c30;
-  --card-foreground: var(--brand-cream);
-  --popover: #171c30;
-  --popover-foreground: var(--brand-cream);
-  --primary: var(--brand-orange);
-  --primary-foreground: #0b0d14;
-  --secondary: var(--brand-teal);
-  --secondary-foreground: #0b0d14;
-  --muted: #1a1f30;
-  --muted-foreground: #b8ab90;
-  --accent: var(--brand-indigo);
-  --accent-foreground: var(--brand-cream);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: rgba(241, 222, 198, 0.14);
-  --border-strong: rgba(241, 222, 198, 0.24);
-  --input: rgba(241, 222, 198, 0.16);
-  --ring: var(--brand-teal);
-  --chart-1: var(--brand-orange);
-  --chart-2: var(--brand-teal);
-  --chart-3: var(--brand-indigo);
-  --chart-4: var(--brand-cream);
-  --chart-5: var(--brand-orange);
-  --sidebar: #141828;
-  --sidebar-foreground: var(--brand-cream);
-  --sidebar-primary: var(--brand-orange);
-  --sidebar-primary-foreground: #0b0d14;
-  --sidebar-accent: var(--brand-indigo);
-  --sidebar-accent-foreground: var(--brand-cream);
-  --sidebar-border: rgba(241, 222, 198, 0.12);
-  --sidebar-ring: var(--brand-teal);
+     Regra de leitura: texto é sempre tinta. Os três tons quentes
+     são traço e preenchimento — nenhum deles passa no contraste
+     como cor de texto sobre branco.
+     ───────────────────────────────────────────────────────── */
+  --paper: #ffffff;
+  --ink: #4e598c;
+  --sand: #f9c784;
+  --amber: #fcaf58;
+  --orange: #ff8c42;
+
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: color-mix(in srgb, var(--sand) 7%, var(--paper));
+  --card-foreground: var(--ink);
+  --popover: var(--paper);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--amber);
+  --secondary-foreground: var(--ink);
+  --muted: color-mix(in srgb, var(--sand) 16%, var(--paper));
+  /* 87% de tinta sobre branco = 5:1 de contraste, passa em AA */
+  --muted-foreground: color-mix(in srgb, var(--ink) 87%, var(--paper));
+  --accent: var(--orange);
+  --accent-foreground: var(--ink);
+  --destructive: var(--orange);
+  --border: color-mix(in srgb, var(--ink) 18%, transparent);
+  --border-strong: color-mix(in srgb, var(--ink) 34%, transparent);
+  --input: color-mix(in srgb, var(--ink) 22%, transparent);
+  --ring: var(--orange);
+
+  /* Traço: espessura e tempo padrão do sistema de desenho */
+  --stroke-w: 2;
+  --draw-time: 0.85s;
 }
 
 @layer base {
   * {
     @apply border-border outline-ring/50;
   }
-  html, body {
+
+  html,
+  body {
     @apply bg-background text-foreground;
     overflow-x: hidden;
     height: auto;
     min-height: 100vh;
-    font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+    font-family: var(--font-sans);
+    font-feature-settings: 'ss01', 'cv01';
+    -webkit-font-smoothing: antialiased;
   }
+
+  /* Papel: textura discreta para o traço ter onde morar */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background-image:
+      radial-gradient(circle at 16% 10%, color-mix(in srgb, var(--sand) 26%, transparent), transparent 46%),
+      radial-gradient(circle at 86% 76%, color-mix(in srgb, var(--amber) 16%, transparent), transparent 48%);
+  }
+
   #app {
+    position: relative;
+    z-index: 1;
     min-height: 100vh;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background-color: var(--sand);
+    color: var(--ink);
+  }
+}
+
+/* ── Sistema de desenho ──────────────────────────────────────
+   Todo traço é um <path pathLength="1">: o dash vira 0→1,
+   então a mesma animação serve para qualquer comprimento.
+   ─────────────────────────────────────────────────────────── */
+
+.sketch-stroke {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* Traço já desenhado (sem animação) — a classe pode estar num ancestral
+   ou no próprio path. */
+.sketch-static .sketch-stroke,
+.sketch-stroke.sketch-static {
+  stroke-dashoffset: 0;
+}
+
+@keyframes sketch-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .sketch-draw.is-drawn .sketch-stroke {
+    animation: sketch-draw var(--draw-time) cubic-bezier(0.65, 0.05, 0.36, 1) forwards;
+    animation-delay: var(--draw-delay, 0s);
+  }
+
+  /* Segundo passe do lápis entra um pouco depois do primeiro */
+  .sketch-draw.is-drawn .sketch-stroke--second {
+    animation-delay: calc(var(--draw-delay, 0s) + 0.18s);
+  }
+
+  /* Opt-out: traço que deve nascer pronto, mesmo dentro de um container
+     que anima (ícones pequenos, logos de tecnologia). */
+  .sketch-draw.is-drawn .sketch-static .sketch-stroke,
+  .sketch-draw.is-drawn .sketch-stroke.sketch-static {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sketch-stroke {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ── Revelação ao rolar ───────────────────────────────────── */
+
+.reveal-scroll {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.reveal-scroll.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
   .reveal {
-    animation: reveal-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: reveal-in 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 
@@ -113,21 +212,8 @@
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
-}
-
-/* Scroll-triggered reveal — toggled by useScrollReveal() via
-   IntersectionObserver, independent of the initial page-load animation. */
-.reveal-scroll {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.reveal-scroll.is-visible {
-  opacity: 1;
-  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -136,4 +222,12 @@
     transform: none;
     transition: none;
   }
+}
+
+/* ── Anotação à mão ───────────────────────────────────────── */
+
+.hand {
+  font-family: var(--font-hand);
+  font-weight: 600;
+  letter-spacing: 0.01em;
 }

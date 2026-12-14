@@ -15,13 +15,19 @@ import {
 
 interface TechIconData {
   path: string
-  hex: string
 }
 
+/**
+ * Marcas reais, desenhadas pelo simple-icons. São renderizadas em
+ * `currentColor` de propósito: o hex oficial de cada logo brigaria com a
+ * paleta de cinco cores do site. O que a AWS não tem aqui (removida do
+ * pacote) cai no glifo desenhado do TechIcon.
+ */
 const ICONS: Record<string, TechIconData> = {
   php: siPhp,
   laravel: siLaravel,
   nodejs: siNodedotjs,
+  'node.js': siNodedotjs,
   postgresql: siPostgresql,
   mysql: siMysql,
   vuejs: siVuedotjs,
